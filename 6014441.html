@@ -1,0 +1,139 @@
+<!DOCTYPE html> 
+<!-- Indica al navegador que el documento usa HTML5 -->
+
+<html lang="es">
+<!-- Inicio del documento HTML y se especifica que el idioma es español -->
+
+<head>
+<!-- Sección de configuración de la página -->
+
+<meta charset="UTF-8">
+<!-- Permite usar caracteres especiales como ñ, tildes, etc -->
+
+<title>Triángulo - DDA / Bresenham</title>
+<!-- Título que aparece en la pestaña del navegador -->
+
+</head>
+<!-- Fin de la sección head -->
+
+<body style="font-family:monospace;text-align:center;padding:20px">
+<!-- Inicio del cuerpo de la página
+     font-family:monospace tipo de letra
+     text-align:center  centra el contenido
+     padding:20px  espacio interno alrededor -->
+
+<h3>Trazado de Triángulo</h3>
+<!-- Título visible en la página -->
+
+<!-- Botón para seleccionar el algoritmo DDA -->
+<button id="btnDDA" onclick="setAlgo('DDA')">DDA</button>
+
+<!-- Botón para seleccionar el algoritmo Bresenham -->
+<button id="btnBres" onclick="setAlgo('Bresenham')">Bresenham</button>
+
+&nbsp; 
+<!-- Espacio en blanco en HTML -->
+
+Grosor:
+<!-- Texto que indica el grosor de la línea -->
+
+<input id="grosor" type="number" value="1" min="1" step="1" style="width:50px">
+<!-- Campo para ingresar el grosor de la línea
+     id="grosor"  identificador para usarlo en JavaScript
+     type="number"  solo permite números
+     value="1"  valor inicial
+     min="1"  mínimo permitido
+     step="1"  incrementos de 1
+     style="width:50px"  ancho del campo -->
+
+<br><br>
+<!-- Saltos de línea para separar elementos -->
+
+<table style="margin:auto;border-spacing:8px">
+<!-- Tabla para organizar las coordenadas de los puntos
+     margin:auto → centra la tabla
+     border-spacing:8px  espacio entre celdas -->
+
+<tr>
+<!-- Fila de encabezado -->
+
+<th></th>
+<!-- Celda vacía -->
+
+<th>X</th>
+<!-- Encabezado de columna X -->
+
+<th>Y</th>
+<!-- Encabezado de columna Y -->
+
+</tr>
+
+<tr>
+<!-- Fila para el punto P1 -->
+
+<td>P1</td>
+<!-- Nombre del punto -->
+
+<td><input id="x1" type="number" step="1" style="width:60px"></td>
+<!-- Campo para coordenada X del punto 1 -->
+
+<td><input id="y1" type="number" step="1" style="width:60px"></td>
+<!-- Campo para coordenada Y del punto 1 -->
+
+</tr>
+
+<tr>
+<!-- Fila para el punto P2 -->
+
+<td>P2</td>
+<!-- Nombre del punto -->
+
+<td><input id="x2" type="number" step="1" style="width:60px"></td>
+<!-- Coordenada X del punto 2 -->
+
+<td><input id="y2" type="number" step="1" style="width:60px"></td>
+<!-- Coordenada Y del punto 2 -->
+
+</tr>
+
+<tr>
+<!-- Fila para el punto P3 -->
+
+<td>P3</td>
+<!-- Nombre del punto -->
+
+<td><input id="x3" type="number" step="1" style="width:60px"></td>
+<!-- Coordenada X del punto 3 -->
+
+<td><input id="y3" type="number" step="1" style="width:60px"></td>
+<!-- Coordenada Y del punto 3 -->
+
+</tr>
+
+</table>
+<!-- Fin de la tabla -->
+
+<br>
+<!-- Espacio vertical -->
+
+<!-- Botón que ejecuta la función dibujar() -->
+<button onclick="dibujar()">Dibujar</button>
+
+<!-- Botón que ejecuta la función limpiar() -->
+<button onclick="limpiar()">Limpiar</button>
+
+<!-- Área donde se mostrará información al usuario -->
+<div id="info" style="margin:8px;font-size:14px;font-weight:bold"></div>
+
+<!-- Área de dibujo -->
+<canvas id="c" width="620" height="520" style="border:1px solid #aaa"></canvas>
+<!-- canvas es donde se dibuja el triángulo
+
+<!-- Archivo JavaScript externo donde está la lógica del programa -->
+<script src="6014441.js"></script>
+
+</body>
+<!-- Fin del cuerpo de la página -->
+
+</html>
+<!-- Fin del documento HTML -->
